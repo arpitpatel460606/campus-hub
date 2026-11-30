@@ -19,4 +19,15 @@
 // =========================================================
 
 // Write your code below this line
+const passwordInput = document.getElementById("password");
+const toggleBtn = document.getElementById("togglePassword");
 
+toggleBtn.addEventListener("click", function () {
+  if (passwordInput.type === "password") {
+    passwordInput.type = "text";
+    toggleBtn.textContent = "Hide";
+  } else {
+    passwordInput.type = "password";
+    toggleBtn.textContent = "Show";
+  }
+});
