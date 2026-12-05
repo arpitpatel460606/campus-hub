@@ -22,3 +22,16 @@
 
 // Write your code below this line
 
+const feedback = document.querySelector("#feedback");
+const charCount = document.querySelector("#charCount");
+const counter = document.querySelector("#card-feedback .counter");
+
+feedback.addEventListener("input", function () {
+    charCount.textContent = feedback.value.length;
+
+    if (feedback.value.length >= 130) {
+        counter.classList.add("limit");
+    } else {
+        counter.classList.remove("limit");
+    }
+});
