@@ -22,3 +22,23 @@
 
 // Write your code below this line
 
+const likeBtn = document.querySelector("#likeBtn");
+const likeCount = document.querySelector("#likeCount");
+
+let likes = 0;
+let liked = false;
+
+likeBtn.addEventListener("click", function () {
+  if (!liked) {
+    likes++;
+    likeBtn.classList.add("liked");
+    likeBtn.textContent = "\u2665 Liked";
+  } else {
+    likes--;
+    likeBtn.classList.remove("liked");
+    likeBtn.textContent = "\u2661 Like";
+  }
+
+  liked = !liked;
+  likeCount.textContent = likes;
+});
