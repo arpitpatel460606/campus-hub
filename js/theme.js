@@ -20,3 +20,23 @@
 
 // Write your code below this line
 
+const themeBtn = document.querySelector("#themeBtn");
+
+function updateButtonText() {
+  const isDark = document.body.classList.contains("dark");
+  themeBtn.textContent = isDark ? "Light mode" : "Dark mode";
+}
+
+// Bonus: apply the saved choice when the page loads
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+}
+updateButtonText();
+
+themeBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  updateButtonText();
+
+  const isDark = document.body.classList.contains("dark");
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+});
