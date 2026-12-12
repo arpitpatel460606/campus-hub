@@ -25,3 +25,40 @@
 
 // Write your code below this line
 
+const dogBtn = document.querySelector("#dogBtn");
+const dogImg = document.querySelector("#dogImg");
+const dogStatus = document.querySelector("#dogStatus");
+
+// ".../breeds/hound-afghan/photo.jpg" becomes "afghan hound"
+function getBreedName(url) {
+  const folder = url.split("/breeds/")[1].split("/")[0];
+  return folder.split("-").reverse().join(" ");
+}
+
+async function loadDog() {
+  dogStatus.textContent = "Loading...";
+  dogStatus.classList.remove("error");
+  dogBtn.disabled = true;
+
+  try {
+    const response = await fetch("https://dog.ceo/api/breeds/image/random");
+
+    if (!response.ok) {
+      throw new Error(`Request failed: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    dogImg.src = data.message;
+    dogImg.alt = "A random dog";
+    dogStatus.textContent = `Breed: ${getBreedName(data.message)}`;
+  } catch (error) {
+    console.error(error);
+    dogStatus.textContent = "Could not load a dog. Try again.";
+    dogStatus.classList.add("error");
+  } finally {
+    dogBtn.disabled = false;
+  }
+}
+
+dogBtn.addEventListener("click", loadDog);
