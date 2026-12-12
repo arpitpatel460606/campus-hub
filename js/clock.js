@@ -23,3 +23,30 @@
 
 // Write your code below this line
 
+const clockTime = document.querySelector("#clockTime");
+const clockDate = document.querySelector("#clockDate");
+const greeting = document.querySelector("#greeting");
+
+const studentName = "Arpit";
+
+function updateClock() {
+  const now = new Date();
+  const hour = now.getHours();
+
+  clockTime.textContent = now.toLocaleTimeString();
+  clockDate.textContent = now.toDateString();
+
+  let message;
+  if (hour < 12) {
+    message = "Good morning";
+  } else if (hour < 17) {
+    message = "Good afternoon";
+  } else {
+    message = "Good evening";
+  }
+
+  greeting.textContent = `${message}, ${studentName}`;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
