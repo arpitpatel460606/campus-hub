@@ -31,3 +31,71 @@
 
 // Write your code below this line
 
+const todoForm = document.querySelector("#todoForm");
+const todoInput = document.querySelector("#todoInput");
+const todoList = document.querySelector("#todoList");
+const todoError = document.querySelector("#todoError");
+const todoCount = document.querySelector("#todoCount");
+
+const STORAGE_KEY = "groceryList";
+
+function updateCount() {
+  todoCount.textContent = todoList.querySelectorAll("li:not(.done)").length;
+}
+
+function saveList() {
+  const items = [...todoList.querySelectorAll("li")].map((li) => ({
+    text: li.querySelector("span").textContent,
+    done: li.classList.contains("done"),
+  }));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+}
+
+function addItem(text, done = false) {
+  const li = document.createElement("li");
+  const span = document.createElement("span");
+  const deleteBtn = document.createElement("button");
+
+  span.textContent = text;
+  deleteBtn.textContent = "Delete";
+  deleteBtn.type = "button";
+  li.classList.toggle("done", done);
+
+  span.addEventListener("click", () => {
+    li.classList.toggle("done");
+    updateCount();
+    saveList();
+  });
+
+  deleteBtn.addEventListener("click", () => {
+    li.remove();
+    updateCount();
+    saveList();
+  });
+
+  li.appendChild(span);
+  li.appendChild(deleteBtn);
+  todoList.appendChild(li);
+}
+
+todoForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const text = todoInput.value.trim();
+
+  if (text === "") {
+    todoError.textContent = "Please type an item";
+    return;
+  }
+
+  todoError.textContent = "";
+  addItem(text);
+  todoInput.value = "";
+  updateCount();
+  saveList();
+});
+
+// Bonus: load the saved list when the page opens
+const savedItems = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+savedItems.forEach((item) => addItem(item.text, item.done));
+updateCount();
