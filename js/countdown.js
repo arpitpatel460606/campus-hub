@@ -26,37 +26,32 @@
 
 // Write your code below this line
 
-const daysEl = document.querySelector("#days");
-const hoursEl = document.querySelector("#hours");
-const minutesEl = document.querySelector("#minutes");
-const secondsEl = document.querySelector("#seconds");
-const countdownMsg = document.querySelector("#countdownMsg");
+{
+  const festDate = new Date("2027-02-14T09:00:00");
+  let timerId;
 
-const festDate = new Date("2027-02-14T09:00:00");
-let timerId;
-
-function pad(n) {
-  return String(n).padStart(2, "0");
-}
-
-function updateCountdown() {
-  const diff = festDate - new Date();
-
-  if (diff <= 0) {
-    daysEl.textContent = "00";
-    hoursEl.textContent = "00";
-    minutesEl.textContent = "00";
-    secondsEl.textContent = "00";
-    countdownMsg.textContent = "Tech Fest has started!";
-    clearInterval(timerId);
-    return;
+  function pad(n) {
+    return String(n).padStart(2, "0");
   }
 
-  daysEl.textContent = pad(Math.floor(diff / (1000 * 60 * 60 * 24)));
-  hoursEl.textContent = pad(Math.floor(diff / (1000 * 60 * 60)) % 24);
-  minutesEl.textContent = pad(Math.floor(diff / (1000 * 60)) % 60);
-  secondsEl.textContent = pad(Math.floor(diff / 1000) % 60);
-}
+  function show(id, value) {
+    document.getElementById(id).textContent = pad(value);
+  }
 
-timerId = setInterval(updateCountdown, 1000);
-updateCountdown();
+  function updateCountdown() {
+    const diff = Math.max(festDate - new Date(), 0);
+
+    show("days", Math.floor(diff / (1000 * 60 * 60 * 24)));
+    show("hours", Math.floor(diff / (1000 * 60 * 60)) % 24);
+    show("minutes", Math.floor(diff / (1000 * 60)) % 60);
+    show("seconds", Math.floor(diff / 1000) % 60);
+
+    if (diff === 0) {
+      document.getElementById("countdownMsg").textContent = "Tech Fest has started!";
+      clearInterval(timerId);
+    }
+  }
+
+  timerId = setInterval(updateCountdown, 1000);
+  updateCountdown();
+}
